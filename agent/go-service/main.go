@@ -78,6 +78,7 @@ func main() {
 
 	log.Info().
 		Str("version", Version).
+		Bool("rknn_requested", os.Getenv("MAA_RKNN_DIR") != "").
 		Msg("MaaEnd Agent Service")
 
 	// 父进程一旦退出立刻结束自己，避免 MXU/MFAA 崩溃后 go-service 残留。

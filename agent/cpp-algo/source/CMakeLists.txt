@@ -138,3 +138,7 @@ if(WIN32)
     install(FILES "$<TARGET_FILE_DIR:cpp-algo>/z.dll" DESTINATION agent OPTIONAL)
     install(FILES $<TARGET_PDB_FILE:cpp-algo> DESTINATION agent OPTIONAL)
 endif()
+
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+    target_compile_options(cpp-algo PRIVATE -fexperimental-library)
+endif()

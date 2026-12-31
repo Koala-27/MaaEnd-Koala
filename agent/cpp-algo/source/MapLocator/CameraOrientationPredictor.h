@@ -1,4 +1,5 @@
 #pragma once
+#include "KoalaVision.h"
 
 #include <memory>
 #include <mutex>
@@ -20,6 +21,7 @@ struct OrientationModel
 {
     std::unique_ptr<Ort::Env> env;
     std::unique_ptr<Ort::Session> ref_session;
+    KoalaVision npu;
 
     // Ort::Session::Run 线程安全，但预测共用的条带与拼接 scratch 不是；防多帧 locate 并发。
     std::mutex predict_mutex;

@@ -25,6 +25,7 @@ std::unique_ptr<YoloModel> LoadYoloModel(const std::string& yoloModelPath, int t
     sessionOptions.SetIntraOpNumThreads(std::max(1, threads));
     sessionOptions.SetGraphOptimizationLevel(GraphOptimizationLevel::ORT_ENABLE_BASIC);
 
+    model->npu.open(yoloModelPath);
     auto osModelPath = MAA_NS::to_osstring(yoloModelPath);
     model->session = std::make_unique<Ort::Session>(*model->env, osModelPath.c_str(), sessionOptions);
 
@@ -178,14 +179,18 @@ YoloCoarseResult PredictCoarseByYolo(YoloModel* model, const cv::Mat& minimap)
     // Run Inference
     const char* inName = model->input_names[0].c_str();
     const char* outName = model->output_names[0].c_str();
-    auto outputTensors = model->session->Run(Ort::RunOptions { nullptr }, &inName, &inputTensor, 1, &outName, 1);
-
-    if (outputTensors.empty()) {
-        return result;
+    std::array<float, 314> scores {};
+    float* outputData = scores.data();
+    size_t outputCount = scores.size();
+    std::vector<Ort::Value> outputTensors;
+    if (!model->npu.run(model->input_tensor_scratch.data(), model->input_tensor_scratch.size(), outputData, outputCount)) {
+        outputTensors = model->session->Run(Ort::RunOptions { nullptr }, &inName, &inputTensor, 1, &outName, 1);
+        if (outputTensors.empty()) {
+            return result;
+        }
+        outputData = outputTensors.front().GetTensorMutableData<float>();
+        outputCount = outputTensors.front().GetTensorTypeAndShapeInfo().GetElementCount();
     }
-
-    float* outputData = outputTensors.front().GetTensorMutableData<float>();
-    size_t outputCount = outputTensors.front().GetTensorTypeAndShapeInfo().GetElementCount();
 
     // Find max confidence
     int maxIdx = -1;

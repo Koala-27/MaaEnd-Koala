@@ -28,7 +28,7 @@ endif()
 # MaaFramework only ships RelWithDebInfo config, map all other configs to it
 set(CMAKE_MAP_IMPORTED_CONFIG_RELWITHDEBINFO RelWithDebInfo)
 set(CMAKE_MAP_IMPORTED_CONFIG_MINSIZEREL RelWithDebInfo)
-set(CMAKE_MAP_IMPORTED_CONFIG_RELEASE RelWithDebInfo)
+set(CMAKE_MAP_IMPORTED_CONFIG_RELEASE RelWithDebInfo Release)
 set(CMAKE_MAP_IMPORTED_CONFIG_DEBUG RelWithDebInfo)
 
 # MaaAgentServer 通过 find_dependency 引入 MaaFramework；Android 工具链将包搜索限定在 sysroot，

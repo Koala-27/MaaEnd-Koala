@@ -1,4 +1,5 @@
 #pragma once
+#include "KoalaVision.h"
 
 #include <memory>
 #include <mutex>
@@ -30,6 +31,7 @@ struct YoloModel
 {
     std::unique_ptr<Ort::Env> env;
     std::unique_ptr<Ort::Session> session;
+    KoalaVision npu;
     std::vector<std::string> input_names;
     std::vector<std::string> output_names;
 

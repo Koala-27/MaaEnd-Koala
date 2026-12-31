@@ -1,0 +1,47 @@
+name: Linux ARM64 NPU agents
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  agents:
+    if: github.repository == 'Koala-27/MaaEnd-Koala' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: agent/go-service/go.mod
+          cache-dependency-path: agent/go-service/go.sum
+      - run: |
+          git submodule update --init agent/cpp-algo/MaaUtils
+          sudo apt-get update -q
+          sudo apt-get install -y cmake ninja-build ccache
+          mkdir -p release/agent
+      - name: Build go-service
+        working-directory: agent/go-service
+        run: |
+          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags="-s -w -X main.Version=v3.8.0" -o ../../release/agent/go-service .
+      - name: Build cpp-algo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/maadeps-download.py arm64-linux
+          gh release download v6.1.0-rc.1 -R MaaXYZ/MaaFramework -p 'MAA-linux-aarch64-*.zip' -D sdk
+          unzip -q sdk/*.zip -d deps
+          cd agent/cpp-algo
+          cmake --preset 'NinjaMulti Linux arm64'
+          cmake --build --preset 'NinjaMulti Linux arm64 - RelWithDebInfo' --target cpp-algo --parallel 3
+          install -m755 "$(find build -type f -name cpp-algo -print -quit)" ../../release/agent/cpp-algo
+      - name: Publish agent pair
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in release/agent/*; do readelf -h "$f" | grep AArch64; done
+          cp LICENSE release/
+          tar -C release -czf MaaEnd-Koala-agents-linux-aarch64-v3.8.0.tar.gz agent LICENSE
+          sha256sum MaaEnd-Koala-*.tar.gz > SHA256SUMS
+          gh release create v3.8.0 --target "$GITHUB_SHA" --title 'MaaEnd-Koala v3.8.0' --notes 'Linux ARM64 agents for MaaEnd v3.8.0 and MaaFramework_npu v6.1.0-rc.1.' MaaEnd-Koala-*.tar.gz SHA256SUMS

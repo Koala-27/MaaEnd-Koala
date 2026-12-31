@@ -241,6 +241,10 @@ std::optional<CameraOrientation> infer_orientation(
         cv::mixChannels(sources, std::size(sources), &model->ref_input_scratch, 1, fromTo, 7);
         std::uint8_t* classifierData = model->ref_input_scratch.ptr<std::uint8_t>();
         const int classifierChannels = 7;
+        std::array<float, 360> scores {};
+        if (model->npu.run(classifierData, stripPixels * classifierChannels, scores.data(), scores.size())) {
+            return decode_pmf(scores.data(), scores.size(), camera_heading_prior);
+        }
 
         const std::array<int64_t, 4> classifierShape { 1, kOrientationStripHeight, kOrientationStripWidth, classifierChannels };
         Ort::Value classifierInput = Ort::Value::CreateTensor<std::uint8_t>(
@@ -285,6 +289,7 @@ std::unique_ptr<OrientationModel> LoadOrientationModel(const std::string& refMod
     sessionOptions.SetIntraOpNumThreads(std::max(1, threads));
     sessionOptions.SetGraphOptimizationLevel(GraphOptimizationLevel::ORT_ENABLE_ALL);
 
+    model->npu.open(refModelPath);
     if (!load_session(model.get(), refModelPath, "polar_with_ref", sessionOptions, &model->ref_session)) {
         LogError << "CameraOrientation: predictor disabled";
         model->env.reset();
