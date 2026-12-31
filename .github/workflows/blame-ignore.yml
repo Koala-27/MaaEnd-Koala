@@ -2,8 +2,6 @@ name: Blame Ignore Update
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "45 22 * * *" # UTC+8 06:45
 
 jobs:
   blame-ignore:

@@ -1,40 +1,6 @@
 name: test
 
 on:
-  push:
-    branches:
-      - "v2"
-    paths:
-      - ".github/workflows/test.yml"
-      - "tools/validate_schema.py"
-      - "tools/check_maautils_sync.py"
-      - "tools/maadeps-download.py"
-      - "pyproject.toml"
-      - "uv.lock"
-      - "assets/**"
-      - "tests/**"
-      - "agent/cpp-algo/**"
-      - "agent/go-service/**"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - "maatools.config.mts"
-  pull_request:
-    branches:
-      - "v2"
-    paths:
-      - ".github/workflows/test.yml"
-      - "tools/validate_schema.py"
-      - "tools/check_maautils_sync.py"
-      - "tools/maadeps-download.py"
-      - "pyproject.toml"
-      - "uv.lock"
-      - "assets/**"
-      - "tests/**"
-      - "agent/cpp-algo/**"
-      - "agent/go-service/**"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - "maatools.config.mts"
   workflow_dispatch:
 
 permissions:

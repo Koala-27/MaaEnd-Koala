@@ -3,11 +3,7 @@ name: Cleanup Actions Cache
 # 清理 GitHub Actions 缓存 (规则见 tools/cleanup_caches.py)
 
 on:
-  schedule:
-    - cron: "0 4 * * *" # 每日 UTC 04:00 兜底清理
   workflow_dispatch: # 手动触发
-  pull_request:
-    types: [closed] # PR 关闭/合并时清理该 PR 的 merge ref 缓存
 
 permissions:
   actions: write # 删除缓存所需

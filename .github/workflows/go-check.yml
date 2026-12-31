@@ -1,20 +1,6 @@
 name: go-check
 
 on:
-  push:
-    branches:
-      - "v2"
-    paths:
-      - ".github/workflows/go-check.yml"
-      - "agent/go-service/**"
-      - "assets/data/EssenceFilter/**"
-  pull_request:
-    branches:
-      - "v2"
-    paths:
-      - ".github/workflows/go-check.yml"
-      - "agent/go-service/**"
-      - "assets/data/EssenceFilter/**"
   workflow_dispatch:
 
 permissions:

@@ -1,8 +1,6 @@
 name: Issue Staleness Management
 
 on:
-  schedule:
-    - cron: "0 0 * * *" # Runs daily at UTC 00:00
   workflow_dispatch: # Allows manual triggering
 
 env: # config

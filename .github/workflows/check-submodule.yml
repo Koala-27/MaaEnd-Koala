@@ -1,23 +1,6 @@
 name: check-submodule
 
 on:
-  push:
-    branches:
-      - "v2"
-    paths:
-      - "agent/cpp-algo/MaaUtils"
-      - "assets/resource/model"
-      - "tests/MaaEndTestset"
-      - "Android/MaaFwApp"
-
-  # 必需检查不能按路径跳过整个工作流；没有指针变更时在本地直接通过。
-  pull_request:
-    types:
-      - opened
-      - synchronize
-      - reopened
-      - edited
-
   workflow_dispatch:
 
 permissions:

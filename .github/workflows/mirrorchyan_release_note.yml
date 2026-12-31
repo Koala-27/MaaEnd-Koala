@@ -6,8 +6,6 @@ on:
       tag:
         default: ""
         required: false
-  release:
-    types: [edited]
 
 jobs:
   mirrorchyan:

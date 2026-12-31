@@ -2,20 +2,6 @@ name: build-android-apk
 
 # 正式版（v* tag）不在这里单独触发：由 install.yml 以 workflow_call 调用，APK 与桌面包一起进 Release
 on:
-  push:
-    branches:
-      - "v2"
-    paths:
-      - ".github/workflows/android.yml"
-      - "Android/**"
-      - "agent/**"
-      - "tools/build_android_agents.py"
-  pull_request:
-    paths:
-      - ".github/workflows/android.yml"
-      - "Android/**"
-      - "agent/**"
-      - "tools/build_android_agents.py"
   workflow_dispatch:
     inputs:
       assemble:

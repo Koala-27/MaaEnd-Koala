@@ -1,10 +1,7 @@
 name: Issue Upload Check
 
 on:
-  issues:
-    types: [opened, edited]
-  issue_comment:
-    types: [created, edited]
+  workflow_dispatch:
 
 jobs:
   check-upload-status:

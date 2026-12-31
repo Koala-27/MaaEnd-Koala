@@ -17,9 +17,7 @@
 name: cherry-pick-to-v2
 
 on:
-  push:
-    branches:
-      - 'release/v*'
+  workflow_dispatch:
 
 permissions:
   contents: write

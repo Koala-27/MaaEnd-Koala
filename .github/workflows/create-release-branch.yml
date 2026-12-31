@@ -14,9 +14,7 @@
 name: create-release-branch
 
 on:
-  push:
-    tags:
-      - 'v*'
+  workflow_dispatch:
 
 permissions:
   contents: write

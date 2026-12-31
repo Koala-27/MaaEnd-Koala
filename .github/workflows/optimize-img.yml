@@ -1,11 +1,6 @@
 name: PNG Image Optimization
 
 on:
-  push:
-    branches:
-      - "v2"
-    paths:
-      - "**/*.png"
   workflow_dispatch:
     inputs:
       commit_message:

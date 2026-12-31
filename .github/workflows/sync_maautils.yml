@@ -7,8 +7,6 @@ name: Sync MaaUtils Submodule
 # 触发方式：每日定时兜底 + install.yml 版本校验门禁失败时联动 + 手动 dispatch。
 
 on:
-  schedule:
-    - cron: "0 23 * * *" # UTC+8 07:00
   workflow_dispatch:
     inputs:
       dry_run:

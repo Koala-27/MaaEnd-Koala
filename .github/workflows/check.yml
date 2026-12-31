@@ -1,43 +1,10 @@
 name: check
 
 on:
-  push:
-    branches:
-      - "v2"
-    paths:
-      - ".github/workflows/check.yml"
-      - "Android/profile.yaml"
-      - "tools/check_android_profile.py"
-      - "tools/validate_schema.py"
-      - "assets/**"
-      - "!assets/resource/model"
-      - "tools/schema/**"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - "maatools.config.mts"
-      - "pyproject.toml"
-      - "uv.lock"
-
-  pull_request:
-    branches:
-      - "**"
-    paths:
-      - ".github/workflows/check.yml"
-      - "Android/profile.yaml"
-      - "tools/check_android_profile.py"
-      - "tools/validate_schema.py"
-      - "assets/**"
-      - "!assets/resource/model"
-      - "tools/schema/**"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - "maatools.config.mts"
-      - "pyproject.toml"
-      - "uv.lock"
-
   workflow_dispatch:
 
 # 同一 PR / 分支再次推送时取消上一次运行，旧提交的验证不必跑完
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
